@@ -1,11 +1,24 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sapkal Knowledge Hub</title>
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
+:root {
+    --primary: #002147;
+    --accent: #3498db;
+    --accent-alt: #5dade2;
+    --surface: #ffffff;
+    --background: #f4f7fb;
+    --text: #14213d;
+    --muted: #566278;
+    --radius: 20px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -13,405 +26,436 @@
     font-family: 'Segoe UI', sans-serif;
 }
 
-/* Topbar */
-.topbar {
-    background: #2c3e50;
-    color: #fff;
-    text-align: center;
-    padding: 8px;
+html {
+    scroll-behavior: smooth;
 }
 
-/* Header */
+body {
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button,
+a.button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1200px, 100% - 2rem);
+    margin: auto;
+}
+
+.topbar {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 0.95rem;
+}
+
 .header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 24px 0;
+    background: white;
+}
+
+.logos {
     display: flex;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    padding: 15px;
-    background: #fff;
 }
 
 .logo {
-    height: 60px;
+    max-height: 70px;
+    width: auto;
 }
 
-/* Navbar */
+.header-content h3 {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.7rem;
+    color: var(--primary);
+}
+
+.header-content p {
+    max-width: 720px;
+    color: var(--muted);
+}
+
 nav {
-    background: #3498db;
-    padding: 12px;
-    text-align: center;
+    background: var(--accent);
 }
 
-nav a {
-    color: #fff;
-    margin: 0 15px;
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 14px 0;
+    flex-wrap: wrap;
+}
+
+.nav-brand {
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-toggle {
+    display: none;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.nav-links a {
+    color: white;
     text-decoration: none;
-    font-weight: bold;
+    padding: 11px 16px;
+    border-radius: 999px;
+    transition: background 0.25s ease;
+    font-size: 0.95rem;
 }
 
-/* HERO */
+.nav-links a:hover,
+.nav-links a:focus {
+    background: rgba(255,255,255,0.16);
+}
+
 .hero {
     position: relative;
-    height: 500px;
+    min-height: 72vh;
+    display: grid;
+    place-items: center;
     overflow: hidden;
 }
 
-/* SLIDES */
-.slider {
+.hero::before {
+    content: '';
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+    background: url('https://www.lgnscoe.sapkalknowledgehub.org/img/gallery/ws1.jpg') center/cover no-repeat;
+    filter: brightness(0.5);
+    transform: scale(1.05);
 }
 
-.slide {
+.hero::after {
+    content: '';
     position: absolute;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transform: scale(1.2);
-    transition: opacity 1.5s ease, transform 6s ease;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 52, 71, 0.23), rgba(0, 35, 75, 0.29));
 }
 
-/* ACTIVE SLIDE */
-.slide.active {
-    opacity: 1;
-    transform: scale(1);
-    z-index: 1;
-}
-
-/* DARK OVERLAY */
 .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    background: rgba(0,0,0,0.55);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
+    position: relative;
+    z-index: 1;
     text-align: center;
-    color: white;
-    z-index: 2;
+    padding: 0 1.25rem;
+    max-width: 900px;
 }
 
-/* TEXT STYLE */
 .title {
-    font-size: 42px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    animation: fadeUp 1s ease;
+    font-size: clamp(2.4rem, 4vw, 4.2rem);
+    letter-spacing: 1.8px;
+    line-height: 1.02;
+    margin-bottom: 1rem;
+    color: white;
 }
 
 .subtitle {
-    margin-top: 10px;
-    font-size: 18px;
-    opacity: 0.9;
-    animation: fadeUp 1.5s ease;
+    max-width: 720px;
+    margin: auto;
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    opacity: 0.95;
+    color: #f8fbff;
 }
 
-/* TEXT ANIMATION */
-@keyframes fadeUp {
-    from {
-        transform: translateY(40px);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .hero {
-        height: 350px;
-    }
-
-    .title {
-        font-size: 26px;
-    }
-
-    .subtitle {
-        font-size: 14px;
-    }
-}
-
-/* STUDENT PORTAL - GLASSMORPHISM */
 .portal {
-    max-width: 400px;
-    margin: 80px auto 40px;
-    padding: 30px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    color: #333;
-    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: -80px auto 60px;
+    padding: 34px;
+    background: rgba(255,255,255,0.96);
+    border: 1px solid rgba(52, 152, 219, 0.15);
+    border-radius: 28px;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.1);
 }
 
-.portal:hover {
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-    transform: translateY(-5px);
+.portal h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
 }
 
-/* Input group */
 .input-group {
     position: relative;
-    margin: 25px 0;
+    margin: 20px 0;
 }
 
-/* Inputs & selects */
 .input-group input,
 .input-group select {
     width: 100%;
-    padding: 16px 14px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 12px;
-    outline: none;
-    font-size: 16px;
-    background: rgba(255, 255, 255, 0.2);
-    color: #333;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(5px);
+    padding: 16px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(209, 213, 219, 0.85);
+    background: white;
+    font-size: 0.95rem;
+    color: var(--text);
 }
 
-/* Label */
 .input-group label {
     position: absolute;
-    left: 14px;
     top: 16px;
-    color: rgba(0, 0, 0, 0.6);
-    font-size: 16px;
-    background: transparent;
-    transition: all 0.3s ease;
+    left: 16px;
+    color: #667085;
+    font-size: 0.95rem;
     pointer-events: none;
+    background: white;
+    padding: 0 4px;
+    transition: transform 0.2s ease, color 0.2s ease, font-size 0.2s ease;
 }
 
-/* Focus effect */
-.input-group input:focus,
-.input-group select:focus {
-    border-color: #3498db;
-    box-shadow: 0 0 15px rgba(52, 152, 219, 0.4);
-    background: rgba(255, 255, 255, 0.3);
-}
-
-/* Floating label */
 .input-group input:focus + label,
-.input-group input:valid + label,
 .input-group select:focus + label,
-.input-group select:valid + label {
-    top: -10px;
-    left: 10px;
-    font-size: 12px;
-    color: #3498db;
-    background: rgba(255, 255, 255, 0.8);
-    padding: 0 5px;
-    border-radius: 5px;
+.input-group input:not(:placeholder-shown) + label {
+    transform: translateY(-130%);
+    color: var(--accent);
+    font-size: 0.85rem;
 }
 
-/* Button */
 .portal button {
     width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, #3498db, #5dade2);
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 14px;
     border: none;
     color: white;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+    font-weight: 700;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+    box-shadow: 0 16px 35px rgba(52, 152, 219, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .portal button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(52, 152, 219, 0.5);
-    background: linear-gradient(135deg, #2980b9, #3498db);
+    transform: translateY(-2px);
 }
 
-/* Responsive */
+.about {
+    padding: 90px 0 70px;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.about-text p {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 1rem;
+}
+
+.about-img img {
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+}
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 24px 0;
+}
+
+footer p {
+    margin: 0.35rem 0;
+}
+
+@media (max-width: 992px) {
+    .header {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .header-content {
+        width: 100%;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 768px) {
+    .topbar {
+        font-size: 0.9rem;
+        padding: 16px 0;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        display: none;
+        margin-top: 12px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 56vh;
+    }
+
+    .title {
+        font-size: 2.4rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
     .portal {
-        max-width: 90%;
-        margin: 60px auto 40px;
-        padding: 25px;
+        margin: -60px auto 40px;
+        padding: 26px;
+    }
+
+    .input-group {
+        margin: 16px 0;
     }
 
     .input-group input,
     .input-group select {
-        font-size: 14px;
-        padding: 14px 12px;
+        padding: 14px 14px;
     }
 
-    .input-group label {
-        font-size: 14px;
+    .about {
+        padding: 60px 0 50px;
     }
 }
 
-/* ABOUT */
-.about {
-    padding: 80px 20px;
-    background: linear-gradient(to right, #f8fbff, #eef5ff);
-    margin-top: 120px;
-}
+@media (max-width: 480px) {
+    .header {
+        padding: 16px 0;
+    }
 
-.about-container {
-    max-width: 1100px;
-    margin: auto;
-    display: flex;
-    gap: 40px;
-    flex-wrap: wrap;
-    align-items: center;
-}
+    .logos {
+        justify-content: center;
+    }
 
-/* Text */
-.about-text {
-    flex: 1;
-    animation: slideLeft 1s ease;
-}
+    .logo {
+        max-height: 55px;
+    }
 
-.about-text h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-    position: relative;
-}
+    .header-content h1 {
+        font-size: 2rem;
+    }
 
-.about-text h2::after {
-    content: "";
-    width: 0;
-    height: 3px;
-    background: #3498db;
-    position: absolute;
-    bottom: -8px;
-    left: 0;
-    animation: lineGrow 1.2s forwards;
-}
+    .portal {
+        padding: 22px;
+        margin: -50px auto 30px;
+    }
 
-.about-text p {
-    line-height: 1.8;
-    opacity: 0;
-    animation: fadeText 1.5s forwards;
-    animation-delay: 0.5s;
-}
+    .input-group input,
+    .input-group select {
+        padding: 13px 13px;
+    }
 
-/* Image */
-.about-img {
-    flex: 1;
-    text-align: center;
-    animation: slideRight 1s ease;
-}
-
-.about-img img {
-    width: 100%;
-    max-width: 450px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    transition: 0.4s;
-}
-
-.about-img img:hover {
-    transform: scale(1.05);
-}
-
-/* Animations */
-@keyframes slideLeft {
-    from {transform: translateX(-60px); opacity: 0;}
-    to {transform: translateX(0); opacity: 1;}
-}
-
-@keyframes slideRight {
-    from {transform: translateX(60px); opacity: 0;}
-    to {transform: translateX(0); opacity: 1;}
-}
-
-@keyframes fadeText {
-    to {opacity: 1;}
-}
-
-@keyframes lineGrow {
-    to {width: 120px;}
-}
-
-/* Footer */
-footer {
-    background: #2c3e50;
-    color: white;
-    text-align: center;
-    padding: 15px;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-    .about-container {
-        flex-direction: column;
-        text-align: center;
+    footer {
+        padding: 18px 0;
     }
 }
 </style>
 </head>
-
 <body>
 
-<!-- Topbar -->
 <div class="topbar">
-📞 0253-2461548 | ✉ principal@lgnscoe.sapkalknowledgehub.org
+    <div class="container">📞 0253-2461548 | ✉ principal@lgnscoe.sapkalknowledgehub.org</div>
 </div>
 
-<!-- Header -->
-<header class="header">
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn0AiJS-CR3wmWlnAghKu1kd_loZrBfqDGzg&s" class="logo">
-<img src="https://www.lgnscoe.sapkalknowledgehub.org/img/logo.png" class="logo">
-<div>
-<h3>Kalyani Charitable Trust's</h3>
-<h1>SAPKAL KNOWLEDGE HUB</h1>
-<p>Late G.N. Sapkal College of Engineering, Nashik - 422212</p>
-</div>
+<header class="header container">
+    <div class="logos">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn0AiJS-CR3wmWlnAghKu1kd_loZrBfqDGzg&s" class="logo" alt="LGNSCOE logo">
+        <img src="https://www.lgnscoe.sapkalknowledgehub.org/img/logo.png" class="logo" alt="Sapkal Knowledge Hub logo">
+    </div>
+    <div class="header-content">
+        <h3>Kalyani Charitable Trust's</h3>
+        <h1>SAPKAL KNOWLEDGE HUB</h1>
+        <p>Late G.N. Sapkal College of Engineering, Nashik - 422212</p>
+    </div>
 </header>
 
-<!-- Navbar -->
 <nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="academics.html">Academics</a>
-<a href="admission.html">Admission</a>
-<a href="contact.html">Contact</a>
-<a href="login.html">Login</a>
+    <div class="container navbar">
+        <div class="nav-brand">LGNSCOE</div>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">Menu</button>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="academics.html">Academics</a>
+            <a href="admission.html">Admission</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
 </nav>
 
-<!-- Hero -->
 <section class="hero">
-
-    <div class="slider">
-
-        <div class="slide active" style="background-image:url('https://www.lgnscoe.sapkalknowledgehub.org/img/gallery/ws1.jpg')"></div>
-        <div class="slide" style="background-image:url('https://www.lgnscoe.sapkalknowledgehub.org/img/gallery/49.jpg')"></div>
-        <div class="slide" style="background-image:url('https://www.lgnscoe.sapkalknowledgehub.org/img/gallery/cl2.jpg')"></div>
-
-    </div>
-
     <div class="overlay">
         <h1 class="title">BUILD YOUR FUTURE WITH EXCELLENCE</h1>
-        <p class="subtitle">Empowering students with knowledge & skills</p>
+        <p class="subtitle">Empowering students with knowledge & skills at Sapkal Knowledge Hub.</p>
     </div>
-
 </section>
 
-<!-- Student Portal -->
 <div class="portal">
     <h2>STUDENT PORTAL</h2>
-
-
-
     <div class="input-group">
         <select id="stuDept" required>
             <option value="" disabled selected></option>
@@ -423,7 +467,6 @@ footer {
         </select>
         <label>Department</label>
     </div>
-
     <div class="input-group">
         <select id="stuYear" required>
             <option value="" disabled selected></option>
@@ -434,78 +477,66 @@ footer {
         </select>
         <label>Year</label>
     </div>
-    
     <div class="input-group">
-        <input type="text" id="stuName" required>
+        <input type="text" id="stuName" placeholder=" " required>
         <label>Full Name</label>
     </div>
-
-
     <div class="input-group">
-        <input type="text" id="stuRoll" required>
+        <input type="text" id="stuRoll" placeholder=" " required>
         <label>Roll Number</label>
     </div>
-
-
     <button onclick="handleProceed()">PROCEED</button>
 </div>
 
-<!-- ABOUT -->
 <section class="about">
-<div class="about-container">
-
-<div class="about-text">
-<h2>ABOUT THE INSTITUTE</h2>
-<p>
-Sapkal Knowledge Hub is a premier educational campus in Nashik offering Engineering, Pharmacy and Management programs. It focuses on quality education, skill development, and industry readiness.
-
-<br><br>
-
-The institute provides modern infrastructure, experienced faculty, and a strong academic environment.
-
-<br><br>
-
-Located at Anjneri Hills, it offers both academic excellence and a peaceful learning atmosphere.
-</p>
-</div>
-
-<div class="about-img">
-<img src="https://www.lgnscoe.sapkalknowledgehub.org/img/sapkal1.jpg">
-</div>
-
-</div>
+    <div class="container about-container">
+        <div class="about-text">
+            <h2>ABOUT THE INSTITUTE</h2>
+            <p>
+                Sapkal Knowledge Hub is a premier educational campus in Nashik offering Engineering, Pharmacy and Management programs. It focuses on quality education, skill development, and industry readiness.
+                <br><br>
+                The institute provides modern infrastructure, experienced faculty, and a strong academic environment.
+                <br><br>
+                Located at Anjneri Hills, it offers both academic excellence and a peaceful learning atmosphere.
+            </p>
+        </div>
+        <div class="about-img">
+            <img src="https://www.lgnscoe.sapkalknowledgehub.org/img/sapkal1.jpg" alt="Sapkal Knowledge Hub Campus">
+        </div>
+    </div>
 </section>
 
-<!-- Footer -->
 <footer>
-<p>Anjeneri, Nashik - 422212 | 0253-2461548</p>
-<p>© 2026 Sapkal Knowledge Hub</p>
+    <div class="container">
+        <p>Anjeneri, Nashik - 422212 | 0253-2461548</p>
+        <p>© 2026 Sapkal Knowledge Hub</p>
+    </div>
 </footer>
 
-<!-- Script -->
 <script>
 function handleProceed() {
-    const name = document.getElementById('stuName').value;
-    const roll = document.getElementById('stuRoll').value;
+    const name = document.getElementById('stuName').value.trim();
+    const roll = document.getElementById('stuRoll').value.trim();
     const dept = document.getElementById('stuDept').value;
     const year = document.getElementById('stuYear').value;
 
-    if (name === "" || roll === "" || dept === "-- Select Department --" || year === "-- Select Year --") {
-        alert("Please fill all details");
-    } else {
-        localStorage.setItem("userName", name);
-        localStorage.setItem("userRoll", roll);
-        localStorage.setItem("userDept", dept);
-        localStorage.setItem("userYear", year);
-
-        window.location.href = "student.html";
+    if (!name || !roll || !dept || !year) {
+        alert('Please fill all details');
+        return;
     }
+
+    localStorage.setItem('userName', name);
+    localStorage.setItem('userRoll', roll);
+    localStorage.setItem('userDept', dept);
+    localStorage.setItem('userYear', year);
+    window.location.href = 'student.html';
 }
-</script>
 
-<script>
+function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('show');
+}
+
 const elements = document.querySelectorAll('.about-text, .about-img');
-
 window.addEventListener('scroll', () => {
     elements.forEach(el => {
         const pos = el.getBoundingClientRect().top;
@@ -514,19 +545,14 @@ window.addEventListener('scroll', () => {
         }
     });
 });
-</script>
 
-<script>
 let slides = document.querySelectorAll('.slide');
 let current = 0;
-
 function showSlide() {
     slides.forEach(slide => slide.classList.remove('active'));
     slides[current].classList.add('active');
-
     current = (current + 1) % slides.length;
 }
-
 setInterval(showSlide, 5000);
 </script>
 
